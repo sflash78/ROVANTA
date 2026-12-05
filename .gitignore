@@ -1,0 +1,17 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Local environment and secrets (never publish)
+.env
+.env.*
+*.local
+*.log
+
+# Dependency / build output
+node_modules/
+dist/
+.cache/
