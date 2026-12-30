@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>찐운세 | 2027 사업·재물운 + 행운의 커피</title>
+  <meta name="description" content="생년월일만 입력하면 2027 사업·재물운과 오늘의 행운의 커피를 바로 뽑아 드리는 신년 운세, 찐운세." />
+  <meta name="theme-color" content="#2d1e16" />
+  <link rel="canonical" href="https://rovanta.co.kr/unse/" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="찐운세 · 로반타 ROVANTA" />
+  <meta property="og:title" content="찐운세 | 2027 사업·재물운 + 행운의 커피" />
+  <meta property="og:description" content="2027 사업운, 한 잔처럼 진하게 — 찐운세. 생년월일만 입력하면 돈·계약·귀인 흐름과 오늘의 행운의 커피를 바로 뽑아 드려요." />
+  <meta property="og:url" content="https://rovanta.co.kr/unse/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-warm: #f3ece1;
+      --ink: #231914;
+      --muted: #6f5e52;
+      --line: #e6dacb;
+      --accent: #b8732a;
+      --accent-dark: #8f561a;
+      --coffee: #3b261b;
+      --ok: #2f6b4f;
+      --shadow: 0 10px 28px rgba(35, 25, 20, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      padding: 18px 16px calc(34px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(155deg, #2d1e16 0%, #4a3123 62%, #6c462b 100%);
+      color: #fff8ee;
+      border-radius: 24px;
+      padding: 24px 20px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: -36px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 180, 102, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 248, 238, 0.14);
+      border: 1px solid rgba(255, 248, 238, 0.22);
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: "Hahmlet", "Pretendard Variable", "Pretendard", "Noto Sans KR", serif;
+      word-break: keep-all;
+      font-size: 25px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 248, 238, 0.85);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 14px;
+      box-shadow: 0 4px 16px rgba(35, 25, 20, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="date"], select {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fcfaf6;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); background: #fff; }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .seg button {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fcfaf6;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .seg button.active {
+      background: var(--coffee);
+      border-color: var(--coffee);
+      color: #fff8ee;
+    }
+    .seg button:active, .btn:active { transform: scale(0.98); }
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #c27b2d, #9b5d1c);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(155, 93, 28, 0.25);
+    }
+    .btn-secondary {
+      background: var(--surface-warm);
+      color: var(--coffee);
+      box-shadow: none;
+      border: 1px solid var(--line);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .hidden { display: none; }
+    .score-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #fbf3e6, #f5e7d2);
+      border: 1px solid #e6cfa9;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .score-num {
+      font-family: "Hahmlet", "Pretendard Variable", "Pretendard", "Noto Sans KR", serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1;
+    }
+    .score-num span { font-size: 16px; font-weight: 600; color: var(--muted); }
+    .score-meta { text-align: right; }
+    .score-meta .zodiac { font-size: 14px; font-weight: 800; color: var(--coffee); }
+    .score-meta .keyword { font-size: 13px; color: var(--accent-dark); font-weight: 700; margin-top: 2px; }
+    .bar-item { margin-bottom: 10px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: #efe6da;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #cf8f46, #9f5c1a);
+    }
+    .summary {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0;
+      background: #fcfaf6;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      word-break: keep-all;
+    }
+    .coffee-card {
+      background: linear-gradient(160deg, #fffdf9, #f7efe3);
+      border: 1px solid #e4d1b4;
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .coffee-title {
+      font-family: "Hahmlet", "Pretendard Variable", "Pretendard", "Noto Sans KR", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--coffee);
+      margin: 0 0 6px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 6px 10px;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+    .kv dt { color: var(--muted); font-weight: 700; }
+    .kv dd { margin: 0; font-weight: 600; color: var(--ink); }
+    .ad-slot {
+      margin-top: 14px;
+      border: 1.5px dashed #d7c4ad;
+      background: #fbf7f1;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .ad-slot strong { display: block; color: var(--coffee); margin-bottom: 4px; }
+    .unlock-btn {
+      margin-top: 10px;
+      min-height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .month-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .month-box {
+      background: #fcfaf6;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .month-box strong { display: block; color: var(--accent-dark); margin-bottom: 3px; }
+    .toast {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ok);
+      text-align: center;
+      min-height: 18px;
+    }
+    .foot {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .foot-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .foot-links a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(143, 86, 26, 0.3);
+      padding-bottom: 1px;
+    }
+    .foot-links a:active { color: var(--coffee); }
+    @media (max-width: 360px) {
+      .hero h1 { font-size: 22px; }
+      .seg { grid-template-columns: 1fr; }
+      .month-grid { grid-template-columns: 1fr; }
+      .btn-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">2027 신년운세 · 사업·재물운 + 행운의 커피</div>
+      <h1>찐운세<br>2027 사업·재물운</h1>
+      <p>2027 사업운, 한 잔처럼 진하게 — 찐운세.<br>생년월일만 입력하면 돈·계약·귀인 흐름과 오늘의 행운의 커피를 바로 뽑아 드려요.</p>
+    </section>
+
+    <section class="card" id="inputCard">
+      <h2>운세 정보 입력</h2>
+      <div class="field">
+        <label for="userName">이름 또는 닉네임 (선택)</label>
+        <input id="userName" type="text" placeholder="예: 홍길동" maxlength="12" />
+      </div>
+      <div class="field">
+        <label for="birthDate">생년월일</label>
+        <input id="birthDate" type="text" placeholder="0000년 0월 0일" inputmode="numeric" maxlength="16" />
+      </div>
+      <div class="field">
+        <label>올해 집중하고 싶은 분야</label>
+        <div class="seg" id="roleSeg">
+          <button type="button" data-role="biz" class="active">사업·자영업</button>
+          <button type="button" data-role="work">직장·이직</button>
+          <button type="button" data-role="side">부업·투자</button>
+        </div>
+      </div>
+      <button type="button" class="btn" id="runBtn">2027 재물운·행운의 커피 보기</button>
+    </section>
+
+    <section id="resultArea" class="hidden">
+      <div class="card">
+        <h2 id="resTitle">2027 재물·사업운 리포트</h2>
+        <div class="score-box">
+          <div class="score-num" id="totalScore">86<span>점</span></div>
+          <div class="score-meta">
+            <div class="zodiac" id="zodiacText">1978년 · 말띠</div>
+            <div class="keyword" id="keywordText">#귀인연결 #하반기상승</div>
+          </div>
+        </div>
+
+        <div id="bars"></div>
+        <p class="summary" id="summaryText"></p>
+      </div>
+
+      <div class="card">
+        <h2>오늘의 행운의 커피</h2>
+        <div style="font-size:12.5px; color:var(--muted); margin:-6px 0 10px;">찐운세가 뽑아준 오늘의 한 잔</div>
+        <div class="coffee-card">
+          <div class="coffee-title" id="coffeeMenu">에티오피아 예가체프 아메리카노</div>
+          <div style="font-size:13.5px; color:#5a493e;" id="coffeeReason"></div>
+          <dl class="kv">
+            <dt>행운 디저트</dt><dd id="coffeeDessert"></dd>
+            <dt>추천 시간</dt><dd id="coffeeTime"></dd>
+            <dt>행운 컬러</dt><dd id="coffeeColor"></dd>
+            <dt>한 줄 조언</dt><dd id="coffeeTip"></dd>
+          </dl>
+        </div>
+
+        <div class="ad-slot" id="rewardBox">
+          <strong>2027 상세 운세 흐름</strong>
+          <span>2027 상·하반기 재물 포인트와 피해야 할 달을 무료로 확인해 보세요.</span><br />
+          <button type="button" class="unlock-btn" id="unlockBtn">상세 흐름 무료로 열기</button>
+        </div>
+
+        <div class="month-grid hidden" id="detailGrid">
+          <div class="month-box"><strong>상반기 포인트</strong><span id="h1Text"></span></div>
+          <div class="month-box"><strong>하반기 포인트</strong><span id="h2Text"></span></div>
+          <div class="month-box"><strong>돈 들어오는 달</strong><span id="bestMonth"></span></div>
+          <div class="month-box"><strong>계약 주의할 달</strong><span id="careMonth"></span></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="copyBtn">공유 문구 보기</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">다시 보기</button>
+        </div>
+        <div id="shareBox" class="summary hidden" style="margin-top:10px; white-space:pre-line; user-select:text; -webkit-user-select:text; font-size:13px;"></div>
+        <div class="toast" id="toast"></div>
+      </div>
+
+      <p class="foot">※ 재미로 보는 2027 신년 운세입니다.<br>
+        <span class="foot-links">
+          <a href="https://rovanta.co.kr" target="_blank" rel="noopener">로반타 ROVANTA</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://blog.naver.com/solver_1004" target="_blank" rel="noopener">네이버 블로그</a>
+        </span>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const ZODIACS = ["원숭이띠","닭띠","개띠","돼지띠","쥐띠","소띠","호랑이띠","토끼띠","용띠","뱀띠","말띠","양띠"];
+    const COFFEES = [
+      { menu: "고소한 너티 블렌드 아메리카노", reason: "흔들리지 않는 기본기가 계약과 신뢰를 붙들어 주는 날입니다.", dessert: "버터 휘낭시에", time: "오전 9:30 ~ 11:00", color: "딥 브라운", tip: "말보다 견적서 한 장이 더 빠릅니다." },
+      { menu: "진한 다크 로스트 라떼", reason: "부드럽게 밀고 나가는 협상운이 강해져 장기 거래가 잘 풀립니다.", dessert: "바스크 치즈케이크", time: "오후 1:30 ~ 3:00", color: "크림 베이지", tip: "먼저 웃는 쪽이 유리한 조건을 가져갑니다." },
+      { menu: "산뜻한 에티오피아 드립커피", reason: "새로운 아이디어와 귀인의 연락이 가볍게 닿는 타이밍입니다.", dessert: "레몬 마들렌", time: "오전 10:00 ~ 11:30", color: "올리브 그린", tip: "스쳐 간 메모를 다시 열어 보세요." },
+      { menu: "카라멜 향 콜드브루", reason: "차분히 쌓아 둔 준비가 현금 흐름으로 돌아오는 흐름입니다.", dessert: "소금빵", time: "오후 2:00 ~ 4:00", color: "앰버 골드", tip: "서두르지 않으면 단가가 올라갑니다." },
+      { menu: "따뜻한 바닐라 플랫화이트", reason: "주변의 작은 호의가 뜻밖의 소개·협업으로 이어지는 하루입니다.", dessert: "호두 타르트", time: "오전 11:00 ~ 12:30", color: "소프트 네이비", tip: "답장 하나를 미루지 않는 게 복입니다." },
+      { menu: "깔끔한 케냐 AA 아이스", reason: "복잡했던 계산이 또렷하게 정리되고 손익이 선명해집니다.", dessert: "다크 초코 쿠키", time: "오후 3:00 ~ 4:30", color: "차콜 그레이", tip: "안 되는 일은 빨리 접는 게 돈 버는 길입니다." }
+    ];
+    const ROLE_DATA = {
+      biz: {
+        label: "사업·자영업",
+        keywords: ["#거래처확장", "#현금흐름개선", "#단가방어", "#귀인소개"],
+        summaries: [
+          "2027년은 무리한 확장보다 이미 맺은 거래처의 재주문을 두텁게 만드는 해입니다. 상반기에 정리한 조건이 하반기 고정 매출로 굳어집니다.",
+          "초봄부터 새로운 협업 제안이 들어오는 흐름입니다. 단, 선입금·결제 기일 조건만 문서로 단단히 챙기면 큰 수익으로 이어집니다.",
+          "소소한 부수입 채널이 본업 못지않은 버팀목이 됩니다. 홍보·콘텐츠 루틴을 끊지 않고 가져가는 것이 2027년 재물운의 핵심입니다."
+        ]
+      },
+      work: {
+        label: "직장·이직",
+        keywords: ["#역량인정", "#연봉협상", "#사이드잡", "#포지션상승"],
+        summaries: [
+          "2027년은 쌓아 온 실무 경험이 윗선과 외부 시장에서 동시에 눈에 띄는 해입니다. 상반기 성과 숫자를 기록해 두면 하반기 협상력이 크게 올라갑니다.",
+          "기존 자리에서의 안정감과 새 기회 사이에서 행복한 고민이 생길 수 있습니다. 이동을 택한다면 5월 이후 조건을 비교하는 쪽이 유리합니다.",
+          "혼자 다 떠안기보다 적당히 나누고 조율할 때 평가가 좋아집니다. 점심시간·모임에서 만난 인연이 의외의 정보를 가져다줍니다."
+        ]
+      },
+      side: {
+        label: "부업·투자",
+        keywords: ["#소액검증", "#파이프라인", "#장기분산", "#타이밍관리"],
+        summaries: [
+          "2027년은 한 방보다 작은 수익 파이프라인을 2~3개 나란히 돌릴 때 빛나는 해입니다. 검증된 것부터 비중을 키우는 전략이 잘 맞습니다.",
+          "남들 말에 흔들리지 않고 본인만의 데이터·기준을 세우면 손실을 크게 줄일 수 있습니다. 봄보다 가을 이후 흐름이 훨씬 매끄럽습니다.",
+          "꾸준히 올린 콘텐츠나 디지털 자산이 뒤늦게 복리로 돌아오는 운입니다. 지치지 않을 만큼의 루틴을 잡는 것이 가장 큰 재산입니다."
+        ]
+      }
+    };
+    const MONTHS = ["1월","2월","3월","4월","5월","6월","7월","8월","9월","10월","11월","12월"];
+
+    let currentRole = "biz";
+    try {
+      const savedRole = localStorage.getItem("fortune_role");
+      if (savedRole && ROLE_DATA[savedRole]) currentRole = savedRole;
+      const savedName = localStorage.getItem("fortune_name");
+      if (savedName) document.getElementById("userName").value = savedName;
+      const savedBirth = localStorage.getItem("fortune_birth");
+      if (savedBirth) document.getElementById("birthDate").value = savedBirth;
+    } catch (_) {}
+
+    function setRoleUI(role) {
+      currentRole = role;
+      document.querySelectorAll("#roleSeg button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.role === role);
+      });
+    }
+    setRoleUI(currentRole);
+
+    document.querySelectorAll("#roleSeg button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setRoleUI(btn.dataset.role);
+        try { localStorage.setItem("fortune_role", currentRole); } catch (_) {}
+      });
+    });
+
+    function hashStr(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function scoreFrom(seed, offset) {
+      return 68 + ((seed + offset * 37) % 30);
+    }
+
+    function renderResult() {
+      const name = document.getElementById("userName").value.trim();
+      const rawBirth = document.getElementById("birthDate").value.trim();
+      const birth = rawBirth || "1990년 1월 1일";
+      try {
+        localStorage.setItem("fortune_name", name);
+        localStorage.setItem("fortune_birth", rawBirth);
+      } catch (_) {}
+
+      const digits = birth.replace(/\D/g, "");
+      const year = digits.length >= 4 ? (parseInt(digits.slice(0, 4), 10) || 1990) : 1990;
+      const zodiac = ZODIACS[year % 12];
+      const seed = hashStr(birth + "|" + currentRole + "|2027");
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const daySeed = hashStr(birth + "|" + todayKey);
+
+      const sContract = scoreFrom(seed, 1);
+      const sCash = scoreFrom(seed, 2);
+      const sHelper = scoreFrom(seed, 3);
+      const sInvest = scoreFrom(seed, 4);
+      const total = Math.round((sContract + sCash + sHelper + sInvest) / 4);
+
+      const roleObj = ROLE_DATA[currentRole];
+      const kw1 = roleObj.keywords[seed % roleObj.keywords.length];
+      const kw2 = roleObj.keywords[(seed + 1) % roleObj.keywords.length];
+      const summary = roleObj.summaries[seed % roleObj.summaries.length];
+      const coffee = COFFEES[daySeed % COFFEES.length];
+
+      document.getElementById("resTitle").textContent = (name ? name + "님의 " : "") + "2027 " + roleObj.label + " 재물운";
+      document.getElementById("totalScore").innerHTML = total + "<span>점</span>";
+      document.getElementById("zodiacText").textContent = year + "년생 · " + zodiac;
+      document.getElementById("keywordText").textContent = kw1 + " " + kw2;
+
+      const items = [
+        ["계약·기회운", sContract],
+        ["현금흐름운", sCash],
+        ["귀인·인맥운", sHelper],
+        ["투자·수익운", sInvest]
+      ];
+      document.getElementById("bars").innerHTML = items.map(([label, val]) => `
+        <div class="bar-item">
+          <div class="bar-head"><span>${label}</span><span>${val}점</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${val}%"></div></div>
+        </div>
+      `).join("");
+
+      document.getElementById("summaryText").textContent = summary;
+      document.getElementById("coffeeMenu").textContent = coffee.menu;
+      document.getElementById("coffeeReason").textContent = coffee.reason;
+      document.getElementById("coffeeDessert").textContent = coffee.dessert;
+      document.getElementById("coffeeTime").textContent = coffee.time;
+      document.getElementById("coffeeColor").textContent = coffee.color;
+      document.getElementById("coffeeTip").textContent = coffee.tip;
+
+      const bestIdx = (seed + 2) % 12;
+      const careIdx = (seed + 7) % 12;
+      document.getElementById("h1Text").textContent = "조건 정리와 작은 테스트에 힘 쏟으면 6월 전후로 첫 결실이 보입니다.";
+      document.getElementById("h2Text").textContent = "신뢰 쌓은 곳에서 추가 제안이 들어오는 구간. 문서·정산 기준만 꼭 지키세요.";
+      document.getElementById("bestMonth").textContent = MONTHS[bestIdx] + ", " + MONTHS[(bestIdx + 4) % 12];
+      document.getElementById("careMonth").textContent = MONTHS[careIdx];
+
+      document.getElementById("detailGrid").classList.add("hidden");
+      document.getElementById("rewardBox").classList.remove("hidden");
+      document.getElementById("resultArea").classList.remove("hidden");
+      document.getElementById("toast").textContent = "";
+      document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
+
+      const topPct = Math.max(1, Math.min(35, 100 - total + 3));
+      window.__shareText = `내 2027 사업운, 상위 ${topPct}% 나왔어요 — 찐운세\n${name ? name + "님 · " : ""}${year}년생 ${zodiac} (${roleObj.label})\n총점 ${total}점 ${kw1} ${kw2}\n오늘의 행운의 커피: ${coffee.menu}\n추천 디저트: ${coffee.dessert}\n"${coffee.tip}"`;
+    }
+
+    document.getElementById("runBtn").addEventListener("click", renderResult);
+    document.getElementById("unlockBtn").addEventListener("click", () => {
+      document.getElementById("detailGrid").classList.remove("hidden");
+      document.getElementById("rewardBox").classList.add("hidden");
+      document.getElementById("toast").textContent = "상세 흐름이 열렸어요!";
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const box = document.getElementById("shareBox");
+      box.textContent = window.__shareText || "";
+      box.classList.remove("hidden");
+      document.getElementById("toast").textContent = "위 문구를 길게 눌러 복사한 뒤 SNS·단톡방에 붙여넣어 보세요.";
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("inputCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>
